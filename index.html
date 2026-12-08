@@ -44,7 +44,7 @@ const SUPABASE_KEY='sb_publishable_AT2THWLu2LvpgieQ7izlxw_T4zVgUDb';
 const TILES=[
 ['d9','bf','breakfast.html','🍳','Morning breakfast','Guest check-in','checked in'],
 ['d9','ase','ase.html','🎓','ASE guest list','Guest check-in','checked in'],
-['d9','cab','cab.html','🚕','Cabs: Talwade ↔ Sheraton','Boarding, both directions','to Sheraton'],
+['d9','cab','cab.html','🚕','Cabs: Guest House & Sheraton','11 AM pickup, to Sheraton, return','to Sheraton'],
 ['d9','dn','dinner.html','🍽️','Dinner at Hinjewadi','Guest check-in','checked in'],
 ['d10','bus','bus.html','🚌','Bus pickup','Six 17-seater buses','boarded'],
 ['d10','gate','event.html?view=gate','🚪','Gate','Event check-in','arrived'],
@@ -69,7 +69,7 @@ const jobs=[
 [['bf'],async()=>{let g=await rpc('ee_bf_list'),n=g.filter(x=>x.at).length;put('bf',n,g.length,(g.length-n)+' pending')}],
 [['ase'],async()=>{let g=await rpc('ee_ase_list'),n=g.filter(x=>x.at).length;put('ase',n,g.length,(g.length-n)+' pending')}],
 [['dn'],async()=>{let g=await rpc('ee_dn_list'),n=g.filter(x=>x.at).length;put('dn',n,g.length,(g.length-n)+' pending')}],
-[['cab'],async()=>{let c=await rpc('ee_cab_list'),n=l=>c.marks.filter(x=>x.guest_id.endsWith('-'+l)).length;put('cab',n('go'),c.riders.length,'Return: '+n('back')+' / '+c.riders.length)}],
+[['cab'],async()=>{let c=await rpc('ee_cab_list'),n=l=>c.marks.filter(x=>x.guest_id.endsWith('-'+l)).length;let a='';try{a='11 AM: '+n('am')+' / '+(await rpc('ee_cab11_list')).riders.length+' · '}catch(e){}put('cab',n('go'),c.riders.length,a+'Return: '+n('back')+' / '+c.riders.length)}],
 [['bus'],async()=>{let b=await rpc('ee_bus_list');put('bus',b.marks.length,b.riders.length,[1,2,3,4,5,6].map(i=>'B'+i+': '+b.marks.filter(m=>m.bus===i).length).join(' · '))}]];
 await Promise.all(jobs.map(([ids,job])=>job().catch(()=>fail(ids))));
 say('● Live · Updated '+new Date().toLocaleTimeString())}
