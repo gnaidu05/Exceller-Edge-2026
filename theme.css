@@ -16,3 +16,34 @@ input:focus{outline:2px solid var(--cyan)}
 .home h2{color:var(--blue)}
 .home a{border-left:4px solid var(--cyan);border-color:#d7e8f2 #d7e8f2 #d7e8f2 var(--cyan)}
 .home-wrap{background:var(--navy)}
+
+/* shared components */
+.topnav{display:none}
+.bar{height:6px;background:#dbe9f3;border-radius:6px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--cyan));transition:width .4s}
+
+/* laptop and desktop */
+@media(min-width:900px){
+.topnav{display:block;background:#fff;border-bottom:1px solid #dde9f2}
+.topnav>div{max-width:1200px;margin:auto;display:flex;align-items:center;gap:4px;padding:0 24px;height:58px}
+.topnav b{color:var(--navy);margin-right:auto;font-size:17px;white-space:nowrap}.topnav b span{color:var(--blue)}
+.topnav a{color:#405266;text-decoration:none;font-size:14px;padding:19px 8px 16px;border-bottom:3px solid transparent;white-space:nowrap}
+.topnav a:hover,.topnav a.on{color:var(--blue);border-bottom-color:var(--cyan)}
+.p-page header{position:static;padding:30px max(24px,calc((100% - 1152px)/2))}
+.p-page header>a{display:none}
+.p-page header h1{font-size:30px}.p-page header::before{font-size:13px}
+.p-page main{max-width:1200px;padding:22px 24px}
+.p-page input{font-size:15px}
+.p-page .card{border-radius:16px;box-shadow:0 6px 20px rgba(11,58,94,.06)}
+.p-list .legs{grid-template-columns:repeat(6,1fr)}
+.p-list #list>.card{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));column-gap:28px;padding:10px 20px}
+.p-cab #list{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;align-items:start}.p-cab #list>.card{margin:0;padding:14px 16px}
+.p-cab .legs{max-width:420px;display:flex}.p-cab .legs button{flex:1}
+.p-event .tabs{max-width:560px}
+.p-event .stat{padding:18px 22px}.p-event .num{font-size:34px}
+.p-event #glist,.p-event #pending{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));column-gap:28px}
+.p-event #glist .guest,.p-event #pending .guest{display:flex;align-items:center;gap:10px}
+.p-event #glist .guest>div:first-child,.p-event #pending .guest>div:first-child{flex:1;min-width:0}
+.p-event #glist .pill,.p-event #pending .pill{display:none}
+.p-event #glist .actions,.p-event #pending .actions{margin:0;flex:0 0 110px}
+}

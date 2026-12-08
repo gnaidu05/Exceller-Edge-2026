@@ -1,19 +1,76 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Exceller Edge 2026</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capgemini Exceller Edge 2026</title>
 <script>var v=new URLSearchParams(location.search).get('view');if(v)location.replace('event.html'+location.search);</script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
+<link rel="stylesheet" href="theme.css">
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#182238;font:15px system-ui}header{background:#172b55;color:#fff;padding:14px}h1{font-size:19px;margin:0}main{max-width:600px;margin:auto;padding:10px}
-h2{font-size:12px;color:#687386;margin:14px 2px 6px;text-transform:uppercase;letter-spacing:.5px}
-a{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid #e3e8f0;border-radius:13px;padding:13px;margin-bottom:8px;text-decoration:none;color:inherit}
-.icon{font-size:24px}.t{font-weight:750}.d{font-size:12px;color:#687386}
-</style><link rel="stylesheet" href="theme.css"></head><body class="home"><div class="home-wrap"><img class="banner" src="banner.jpg" alt="Capgemini Exceller Edge: Next is Now"></div><main>
-<h2>9 December</h2>
-<a href="breakfast.html"><span class="icon">🍳</span><span><div class="t">Morning breakfast</div><div class="d">Check in guests</div></span></a>
-<a href="cab.html"><span class="icon">🚕</span><span><div class="t">Cabs: Talwade ↔ Sheraton</div><div class="d">Boarding, to Sheraton and return</div></span></a>
-<a href="dinner.html"><span class="icon">🍽️</span><span><div class="t">Dinner</div><div class="d">Check in guests</div></span></a>
-<h2>10 December · Transport</h2>
-<a href="bus.html"><span class="icon">🚌</span><span><div class="t">Bus pickup</div><div class="d">Board riders on Bus 1–6</div></span></a>
-<h2>10 December · Event</h2>
-<a href="event.html?view=gate"><span class="icon">🚪</span><span><div class="t">Gate</div><div class="d">Check in guests</div></span></a>
-<a href="event.html?view=reception"><span class="icon">🎁</span><span><div class="t">Reception</div><div class="d">Goodie bag handover</div></span></a>
-<a href="event.html?view=manage"><span class="icon">📋</span><span><div class="t">Guest list</div><div class="d">Search, add guests, export</div></span></a>
-</main></body></html>
+*{box-sizing:border-box}body{margin:0;color:#182238;font-size:15px;line-height:1.35}
+.hero{background:var(--navy)}.hero img{display:block;width:100%;height:auto;max-width:1152px;margin:auto}
+main{max-width:1200px;margin:auto;padding:10px}
+.lock{display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid #d7e8f2;border-radius:12px;padding:10px;margin-bottom:4px}
+.lock input{flex:1;min-width:140px;font-size:16px;padding:9px;border:1px solid #d4dce8;border-radius:9px}
+.lock button{font-weight:700;border:0;border-radius:9px;padding:10px 14px;background:var(--blue);color:#fff;cursor:pointer}
+#msg{font-size:12px;color:#687386;width:100%}
+h2{font-size:13px;color:var(--blue);margin:16px 2px 8px;text-transform:uppercase;letter-spacing:.8px}
+.grid{display:grid;gap:8px}
+.tile{display:grid;grid-template-columns:34px 1fr auto;gap:4px 10px;align-items:center;background:#fff;border:1px solid #d7e8f2;border-left:4px solid var(--cyan);border-radius:13px;padding:11px 12px;text-decoration:none;color:inherit}
+.icon{font-size:24px}.t{font-weight:700}.d{font-size:12px;color:#687386;display:none}
+.n{text-align:right;font-size:22px;font-weight:700;color:var(--navy);line-height:1}.n small{font-size:12px;color:#687386;font-weight:400}
+.tile .bar{grid-column:1/-1}.extra{grid-column:1/-1;font-size:12px;color:#687386}.extra:empty{display:none}
+footer{display:none}
+@media(min-width:900px){
+.hero{padding:26px 24px;background:linear-gradient(135deg,#06263f,#0b3a5e 55%,#0070ad)}.hero img{max-width:700px;border-radius:18px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+main{padding:18px 24px 30px}
+h2{font-size:15px;margin:26px 0 12px}
+.grid{grid-template-columns:repeat(3,1fr);gap:18px}
+.tile{grid-template-columns:44px 1fr;align-content:start;gap:10px 14px;padding:22px;border-left-width:1px;border-top:4px solid var(--cyan);border-radius:16px;box-shadow:0 6px 20px rgba(11,58,94,.07);transition:transform .15s,box-shadow .15s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,58,94,.15)}
+.icon{font-size:32px}.t{font-size:18px}.d{display:block;font-size:13px}.n{grid-column:1/-1;text-align:left;font-size:40px;margin-top:6px}.n small{font-size:15px}
+#d10{grid-template-columns:repeat(4,1fr)}#d10 .n{font-size:34px}#d10 .n small{font-size:13px}
+.lock{background:none;border:0;padding:0;margin:0;justify-content:flex-end}.lock input{flex:0 0 300px}#msg{width:auto;order:-1;margin-right:auto}
+footer{display:block;background:var(--navy);color:#bfeaf8;text-align:center;font-size:13px;padding:20px}
+}
+</style></head><body>
+<div class="hero"><img src="banner.jpg" alt="Capgemini Exceller Edge: Next is Now"></div>
+<main>
+<form class="lock" id="lock"><input type="password" id="code" placeholder="Event passcode for live numbers" autocomplete="off"><button>Show</button><div id="msg"></div></form>
+<h2>9 December</h2><div class="grid" id="d9"></div>
+<h2>10 December</h2><div class="grid" id="d10"></div>
+</main>
+<footer>Capgemini Exceller Edge 2026 · Next is Now</footer>
+<script src="ui.js"></script>
+<script>
+const SUPABASE_URL='https://wmcusxldhequzopxeixm.supabase.co';
+const SUPABASE_KEY='sb_publishable_AT2THWLu2LvpgieQ7izlxw_T4zVgUDb';
+const TILES=[
+['d9','bf','breakfast.html','🍳','Morning breakfast','Guest check-in','checked in'],
+['d9','cab','cab.html','🚕','Cabs: Talwade ↔ Sheraton','Boarding, both directions','to Sheraton'],
+['d9','dn','dinner.html','🍽️','Dinner','Guest check-in','checked in'],
+['d10','bus','bus.html','🚌','Bus pickup','Six 17-seater buses','boarded'],
+['d10','gate','event.html?view=gate','🚪','Gate','Event check-in','arrived'],
+['d10','bag','event.html?view=reception','🎁','Reception','Goodie bag handover','handed over'],
+['d10','list','event.html?view=manage','📋','Guest list','Search, add guests, export','guests']];
+for(const [day,id,href,icon,t,d] of TILES)document.getElementById(day).insertAdjacentHTML('beforeend','<a class="tile" id="t-'+id+'" href="'+href+'"><span class="icon">'+icon+'</span><span><div class="t">'+t+'</div><div class="d">'+d+'</div></span><span class="n">›</span><div class="bar"><i></i></div><div class="extra"></div></a>');
+let code=sessionStorage.eeCode||'',base=null,timer=null;
+const say=t=>document.getElementById('msg').textContent=t;
+async function rpc(fn){let h={apikey:SUPABASE_KEY,'Content-Type':'application/json'};if(SUPABASE_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SUPABASE_KEY;
+let r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify({p_code:code})}),j=await r.json();if(!r.ok)throw Error(j.message||('Server error '+r.status));return j}
+function put(id,done,total,extra){let el=document.getElementById('t-'+id),label=TILES.find(x=>x[1]===id)[6];
+el.querySelector('.n').innerHTML=total===null?done+' <small>'+label+'</small>':done+'<small> / '+total+' '+label+'</small>';
+el.querySelector('.bar').style.visibility=total===null?'hidden':'';el.querySelector('.bar i').style.width=total?Math.min(100,100*done/total)+'%':'0';el.querySelector('.extra').textContent=extra||''}
+function fail(ids){for(const id of ids){let el=document.getElementById('t-'+id);el.querySelector('.n').textContent='–';el.querySelector('.extra').textContent='Numbers not available yet'}}
+async function guestCount(){if(base===null){let r=await fetch('Guest%20list.xlsx'),wb=XLSX.read(await r.arrayBuffer(),{type:'array'});base=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]).filter(x=>x['Full Name']).length}return base}
+async function refresh(){if(!code||document.hidden)return;
+let snap;try{snap=await rpc('ee_snapshot')}catch(e){if(e.message==='Wrong event passcode'){code='';sessionStorage.removeItem('eeCode');clearInterval(timer);document.getElementById('code').style.display='';say('Wrong passcode. Please try again.')}else say('Connection issue: '+e.message);return}
+sessionStorage.eeCode=code;document.getElementById('code').style.display='none';document.querySelector('#lock button').textContent='Refresh';
+const jobs=[
+[['gate','bag','list'],async()=>{let total=await guestCount()+snap.extra.length,m=snap.marks.filter(x=>!x.guest_id.startsWith('cab-')),bags=m.filter(x=>x.bag_at).length;put('gate',m.length,total,(total-m.length)+' expected');put('bag',bags,m.length,(m.length-bags)+' bags pending');put('list',total,null)}],
+[['bf'],async()=>{let g=await rpc('ee_bf_list'),n=g.filter(x=>x.at).length;put('bf',n,g.length,(g.length-n)+' pending')}],
+[['dn'],async()=>{let g=await rpc('ee_dn_list'),n=g.filter(x=>x.at).length;put('dn',n,g.length,(g.length-n)+' pending')}],
+[['cab'],async()=>{let c=await rpc('ee_cab_list'),n=l=>c.marks.filter(x=>x.guest_id.endsWith('-'+l)).length;put('cab',n('go'),c.riders.length,'Return: '+n('back')+' / '+c.riders.length)}],
+[['bus'],async()=>{let b=await rpc('ee_bus_list');put('bus',b.marks.length,b.riders.length,[1,2,3,4,5,6].map(i=>'B'+i+': '+b.marks.filter(m=>m.bus===i).length).join(' · '))}]];
+await Promise.all(jobs.map(([ids,job])=>job().catch(()=>fail(ids))));
+say('● Live · Updated '+new Date().toLocaleTimeString())}
+function start(){clearInterval(timer);refresh();timer=setInterval(refresh,10000)}
+document.getElementById('lock').onsubmit=e=>{e.preventDefault();let v=document.getElementById('code').value;if(v)code=v;if(code)start()};
+window.addEventListener('load',()=>{if(code)start()});
+</script></body></html>
