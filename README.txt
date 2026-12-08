@@ -26,3 +26,9 @@ GITHUB PAGES VERSION (no Google account):
 https://gnaidu05.github.io/Exceller-Edge-2026/ loads 'Guest list.xlsx' automatically.
 Check-ins are saved only in the browser that makes them; phones do NOT sync.
 Use one device for both Gate and Reception, and use Guest list > Export CSV to keep a copy.
+
+SYNC ACROSS LOCATIONS (Supabase):
+1. Sign in at https://supabase.com (GitHub sign-in works) and create a project.
+2. SQL Editor: paste supabase-setup.sql, change CHANGE-ME to your passcode, Run.
+3. Put the Project URL and publishable (anon) key into SUPABASE_URL / SUPABASE_KEY in index.html.
+4. Give staff the passcode privately. Without the two values, check-ins stay on one device.
