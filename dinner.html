@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9 Dec Dinner</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#182238;font:15px system-ui}header{background:#172b55;color:#fff;padding:9px 12px;position:sticky;top:0}h1{font-size:17px;margin:0}.sub{font-size:12px;color:#dbe4fa}main{max-width:700px;margin:auto;padding:8px}
+.legs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}button{font:inherit;font-weight:700;border:0;border-radius:11px;padding:11px 8px;cursor:pointer}.legs button{background:#fff;border:1px solid #dce2eb}.legs .on{background:#e7edff;border-color:#aebfff;color:#254bc0}
+input{width:100%;font-size:16px;padding:10px;border:1px solid #d4dce8;border-radius:11px;margin-bottom:8px}.card{background:#fff;border:1px solid #e3e8f0;border-radius:12px;padding:8px 10px;margin-bottom:8px}.head{display:flex;justify-content:space-between;font-weight:800;color:#254bc0}
+.row{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #edf0f4;margin-top:4px}.who{flex:1;min-width:0}.name{font-weight:700}.meta{font-size:12px;color:#687386}.row button{flex:0 0 104px;font-size:13px;background:#315ee8;color:#fff}a{color:#254bc0;text-decoration:none}.row button:disabled{background:#edf0f5;color:#687386}.ok{font-size:12px;font-weight:700;color:#08764d}.row button.done{background:#e2f5eb;color:#08764d}
+</style><link rel="stylesheet" href="theme.css"></head><body><header><a href="./" style="float:right;color:#fff;font-weight:700;text-decoration:none;padding:4px 0 4px 12px">⌂ Home</a><h1>9 Dec · Dinner</h1><div class="sub" id="status">Connecting…</div></header><main>
+<div class="meta" style="margin-bottom:6px"><b id="total"></b></div>
+<input id="q" placeholder="Search name, institute or mobile…" oninput="render()"><div id="list"></div></main>
+<script>
+const SUPABASE_URL='https://wmcusxldhequzopxeixm.supabase.co';
+const SUPABASE_KEY='sb_publishable_AT2THWLu2LvpgieQ7izlxw_T4zVgUDb';
+let guests=[],code=null,staff=null;
+function esc(x){return String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function rpc(fn,body){let h={apikey:SUPABASE_KEY,'Content-Type':'application/json'};if(SUPABASE_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SUPABASE_KEY;
+let r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(Object.assign({p_code:code},body))}),t=await r.text(),j=t?JSON.parse(t):null;
+if(!r.ok){let m=(j&&j.message)||('Server error '+r.status);if(m==='Wrong event passcode'){sessionStorage.removeItem('eeCode');m+=' (reload to try again)'}throw Error(m)}sessionStorage.eeCode=code;return j}
+async function refresh(){try{guests=await rpc('ee_dn_list',{});document.getElementById('status').textContent='● Connected · Updated '+new Date().toLocaleTimeString();render()}catch(e){document.getElementById('status').textContent='Connection issue: '+e.message}}
+function render(){let q=document.getElementById('q').value.toLowerCase().trim(),done=guests.filter(g=>g.at).length;
+document.getElementById('total').textContent=done+' of '+guests.length+' checked in · '+(guests.length-done)+' pending';
+let show=guests.filter(g=>(g.name+' '+g.institute+' '+g.mobile).toLowerCase().includes(q)).sort((a,b)=>!!a.at-!!b.at||a.sr-b.sr);
+document.getElementById('list').innerHTML=show.length?'<div class="card">'+show.map(g=>'<div class="row"><div class="who"><div class="name">'+esc(g.name)+'</div><div class="meta">'+esc(g.institute)+(g.mobile?' · <a href="tel:'+esc(g.mobile)+'">'+esc(g.mobile)+'</a>':'')+'</div>'+(g.at?'<div class="ok">✓ Checked in '+new Date(g.at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})+'</div>':'')+'</div><button class="'+(g.at?'done':'')+'" onclick="tap('+g.sr+')">'+(g.at?'↩ Undo':'Check in')+'</button></div>').join('')+'</div>':'<div class="card">No guests found.</div>'}
+async function tap(sr){let g=guests.find(x=>x.sr===sr);try{if(g.at&&!confirm('Undo check-in for '+g.name+'?'))return;await rpc('ee_dn_set',{p_sr:sr,p_done:!g.at,p_staff:staff})}catch(e){alert(e.message)}await refresh()}
+staff=localStorage.staffName||prompt('Your name for the log?')||'Staff';localStorage.staffName=staff;code=sessionStorage.eeCode||prompt('Event passcode?')||'';render();refresh();setInterval(refresh,3500);
+</script></body></html>
