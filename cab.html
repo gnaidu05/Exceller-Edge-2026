@@ -1,0 +1,24 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>9 Dec Cab Check-in</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#182238;font:15px system-ui}header{background:#172b55;color:#fff;padding:9px 12px;position:sticky;top:0}h1{font-size:17px;margin:0}.sub{font-size:12px;color:#dbe4fa}main{max-width:700px;margin:auto;padding:8px}
+.legs{display:flex;gap:6px;margin-bottom:8px}button{font:inherit;font-weight:700;border:0;border-radius:11px;padding:11px 8px;cursor:pointer}.legs button{flex:1;background:#fff;border:1px solid #dce2eb}.legs .on{background:#e7edff;border-color:#aebfff;color:#254bc0}
+input{width:100%;font-size:16px;padding:10px;border:1px solid #d4dce8;border-radius:11px;margin-bottom:8px}.card{background:#fff;border:1px solid #e3e8f0;border-radius:12px;padding:8px 10px;margin-bottom:8px}.head{display:flex;justify-content:space-between;font-weight:800;color:#254bc0}
+.row{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #edf0f4;margin-top:4px}.who{flex:1;min-width:0}.name{font-weight:700}.meta{font-size:12px;color:#687386}.row button{flex:0 0 104px;font-size:13px;background:#315ee8;color:#fff}.row button.done{background:#e2f5eb;color:#08764d}
+</style></head><body><header><h1>9 Dec · Cabs: Talwade ↔ Sheraton</h1><div class="sub" id="status">Connecting…</div></header><main>
+<div class="legs"><button id="go" onclick="setLeg('go')">To Sheraton</button><button id="back" onclick="setLeg('back')">Return</button></div>
+<input id="q" placeholder="Search name, location or cab…" oninput="render()"><div id="list"></div></main>
+<script>
+const SUPABASE_URL='https://wmcusxldhequzopxeixm.supabase.co';
+const SUPABASE_KEY='sb_publishable_AT2THWLu2LvpgieQ7izlxw_T4zVgUDb';
+let leg='go',riders=[],marks=new Map(),code=null,staff=null;
+function esc(x){return String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function rpc(fn,body){let h={apikey:SUPABASE_KEY,'Content-Type':'application/json'};if(SUPABASE_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SUPABASE_KEY;
+let r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(Object.assign({p_code:code},body))}),t=await r.text(),j=t?JSON.parse(t):null;
+if(!r.ok){let m=(j&&j.message)||('Server error '+r.status);if(m==='Wrong event passcode'){sessionStorage.removeItem('eeCode');m+=' (reload to try again)'}throw Error(m)}sessionStorage.eeCode=code;return j}
+async function refresh(){try{let s=await rpc('ee_cab_list',{});riders=s.riders;marks=new Map(s.marks.map(m=>[m.guest_id,m]));document.getElementById('status').textContent='● Connected · Updated '+new Date().toLocaleTimeString();render()}catch(e){document.getElementById('status').textContent='Connection issue: '+e.message}}
+function setLeg(l){leg=l;['go','back'].forEach(x=>document.getElementById(x).classList.toggle('on',x===l));render()}
+function render(){let q=document.getElementById('q').value.toLowerCase().trim(),id=r=>'cab-'+r.sr+'-'+leg,cabs=[...new Set(riders.map(r=>r.cab))];
+document.getElementById('list').innerHTML=cabs.map(c=>{let all=riders.filter(r=>r.cab===c),show=all.filter(r=>(r.name+' '+r.location+' '+r.entity+' cab '+c).toLowerCase().includes(q));if(!show.length)return '';
+return '<div class="card"><div class="head"><span>Cab '+c+'</span><span>'+all.filter(r=>marks.has(id(r))).length+' / '+all.length+' boarded</span></div>'+show.map(r=>{let m=marks.get(id(r));return '<div class="row"><div class="who"><div class="name">'+esc(r.name)+'</div><div class="meta">'+esc([r.location,r.entity].filter(Boolean).join(' · '))+'</div></div><button class="'+(m?'done':'')+'" onclick="tap('+r.sr+')">'+(m?'✓ '+new Date(m.in_at).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):'Board')+'</button></div>'}).join('')+'</div>'}).join('')||'<div class="card">No riders found.</div>'}
+async function tap(sr){let id='cab-'+sr+'-'+leg,r=riders.find(x=>x.sr===sr);try{if(marks.has(id)){if(!confirm('Undo boarding for '+r.name+'?'))return;await rpc('ee_cab_undo',{p_id:id})}else await rpc('ee_mark',{p_id:id,p_staff:staff,p_bag:false});await refresh()}catch(e){alert(e.message)}}
+staff=localStorage.staffName||prompt('Your name for the log?')||'Staff';localStorage.staffName=staff;code=sessionStorage.eeCode||prompt('Event passcode?')||'';setLeg('go');refresh();setInterval(refresh,3500);
+</script></body></html>
