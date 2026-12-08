@@ -1,0 +1,27 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10 Dec Bus Boarding</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f4f6fa;color:#182238;font:15px system-ui}header{background:#172b55;color:#fff;padding:9px 12px;position:sticky;top:0}h1{font-size:17px;margin:0}.sub{font-size:12px;color:#dbe4fa}main{max-width:700px;margin:auto;padding:8px}
+.legs{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:8px}button{font:inherit;font-weight:700;border:0;border-radius:11px;padding:11px 8px;cursor:pointer}.legs button{background:#fff;border:1px solid #dce2eb}.legs .on{background:#e7edff;border-color:#aebfff;color:#254bc0}
+input{width:100%;font-size:16px;padding:10px;border:1px solid #d4dce8;border-radius:11px;margin-bottom:8px}.card{background:#fff;border:1px solid #e3e8f0;border-radius:12px;padding:8px 10px;margin-bottom:8px}.head{display:flex;justify-content:space-between;font-weight:800;color:#254bc0}
+.row{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #edf0f4;margin-top:4px}.who{flex:1;min-width:0}.name{font-weight:700}.meta{font-size:12px;color:#687386}.row button{flex:0 0 104px;font-size:13px;background:#315ee8;color:#fff}a{color:#254bc0;text-decoration:none}.row button:disabled{background:#edf0f5;color:#687386}.row button.done{background:#e2f5eb;color:#08764d}
+</style></head><body><header><h1>10 Dec · Bus pickup</h1><div class="sub" id="status">Connecting…</div></header><main>
+<div class="meta" style="margin-bottom:6px">Choose your bus, then tap Board. <b id="total"></b></div><div class="legs" id="buses"></div>
+<input id="q" placeholder="Search name, institute or mobile…" oninput="render()"><div id="list"></div></main>
+<script>
+const SUPABASE_URL='https://wmcusxldhequzopxeixm.supabase.co';
+const SUPABASE_KEY='sb_publishable_AT2THWLu2LvpgieQ7izlxw_T4zVgUDb';
+let bus=+localStorage.eeBus||1,riders=[],marks=new Map(),code=null,staff=null;
+function esc(x){return String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+async function rpc(fn,body){let h={apikey:SUPABASE_KEY,'Content-Type':'application/json'};if(SUPABASE_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SUPABASE_KEY;
+let r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(Object.assign({p_code:code},body))}),t=await r.text(),j=t?JSON.parse(t):null;
+if(!r.ok){let m=(j&&j.message)||('Server error '+r.status);if(m==='Wrong event passcode'){sessionStorage.removeItem('eeCode');m+=' (reload to try again)'}throw Error(m)}sessionStorage.eeCode=code;return j}
+async function refresh(){try{let s=await rpc('ee_bus_list',{});riders=s.riders;marks=new Map(s.marks.map(m=>[m.sr,m]));document.getElementById('status').textContent='● Connected · Updated '+new Date().toLocaleTimeString();render()}catch(e){document.getElementById('status').textContent='Connection issue: '+e.message}}
+function setBus(n){bus=n;localStorage.eeBus=n;render()}
+function seats(n){return [...marks.values()].filter(m=>m.bus===n).length}
+function render(){let q=document.getElementById('q').value.toLowerCase().trim();
+document.getElementById('total').textContent=marks.size+' of '+riders.length+' boarded';
+document.getElementById('buses').innerHTML=[1,2,3,4,5,6].map(n=>'<button class="'+(n===bus?'on':'')+'" onclick="setBus('+n+')">Bus '+n+' · '+seats(n)+'/17</button>').join('');
+let show=riders.filter(r=>(r.name+' '+r.institute+' '+r.mobile).toLowerCase().includes(q)).sort((a,b)=>marks.has(a.sr)-marks.has(b.sr)||a.sr-b.sr),full=seats(bus)>=17;
+document.getElementById('list').innerHTML=show.length?'<div class="card">'+show.map(r=>{let m=marks.get(r.sr);return '<div class="row"><div class="who"><div class="name">'+esc(r.name)+'</div><div class="meta">'+esc(r.institute)+(r.mobile?' · <a href="tel:'+esc(r.mobile)+'">'+esc(r.mobile)+'</a>':'')+'</div></div><button class="'+(m?'done':'')+'" '+(!m&&full?'disabled':'')+' onclick="tap('+r.sr+')">'+(m?'✓ Bus '+m.bus:full?'Bus full':'Board')+'</button></div>'}).join('')+'</div>':'<div class="card">No riders found.</div>'}
+async function tap(sr){let r=riders.find(x=>x.sr===sr),m=marks.get(sr);try{if(m){if(!confirm('Remove '+r.name+' from Bus '+m.bus+'?'))return;await rpc('ee_bus_undo',{p_sr:sr})}else await rpc('ee_bus_board',{p_sr:sr,p_bus:bus,p_staff:staff})}catch(e){alert(e.message)}await refresh()}
+staff=localStorage.staffName||prompt('Your name for the log?')||'Staff';localStorage.staffName=staff;code=sessionStorage.eeCode||prompt('Event passcode?')||'';render();refresh();setInterval(refresh,3500);
+</script></body></html>
