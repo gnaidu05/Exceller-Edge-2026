@@ -10,6 +10,7 @@ css.textContent='.has-av{position:relative;padding-left:52px!important;min-heigh
 +'.zoom{position:fixed;inset:0;z-index:999;background:rgba(8,28,45,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;color:#fff;font:700 18px system-ui;text-align:center;padding:16px}'
 +'.zoom img{width:min(256px,80vw);border-radius:16px}';
 document.head.appendChild(css);
+window.guestPhoto=function(name){return map&&map[key(name)]||''};
 function zoom(src,name){var z=document.createElement('div');z.className='zoom';var i=document.createElement('img');i.src=src;i.alt='';var t=document.createElement('div');t.textContent=name;z.appendChild(i);z.appendChild(t);z.onclick=function(){z.remove()};document.body.appendChild(z)}
 function decorate(){if(!map)return;document.querySelectorAll('.row,.guest').forEach(function(row){
 if(row.querySelector('.av'))return;var el=row.querySelector('.name')||row.querySelector('b');if(!el)return;
