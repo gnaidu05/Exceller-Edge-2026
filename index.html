@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capgemini Exceller Edge 2026</title>
 <script>var v=new URLSearchParams(location.search).get('view');if(v)location.replace('event.html'+location.search);</script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-<link rel="stylesheet" href="theme.css?v=3">
+<link rel="stylesheet" href="theme.css?v=4">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#182238;font-size:15px;line-height:1.35}
 .hero{background:var(--navy)}.hero img{display:block;width:100%;height:auto;max-width:1152px;margin:auto}
@@ -25,7 +25,7 @@ h2{font-size:15px;margin:26px 0 12px}
 .tile{grid-template-columns:44px 1fr;align-content:start;gap:10px 14px;padding:22px;border-left-width:1px;border-top:4px solid var(--cyan);border-radius:16px;box-shadow:0 6px 20px rgba(11,58,94,.07);transition:transform .15s,box-shadow .15s}
 .tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,58,94,.15)}
 .icon{font-size:32px}.t{font-size:18px}.d{display:block;font-size:13px}.n{grid-column:1/-1;text-align:left;font-size:40px;margin-top:6px}.n small{font-size:15px}
-#d10{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#d10 .n{font-size:34px}#d10 .n small{font-size:13px}
+#d9,#d10{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#d10 .n{font-size:34px}#d10 .n small{font-size:13px}
 .lock{background:none;border:0;padding:0;margin:0;justify-content:flex-end}.lock input{flex:0 0 300px}#msg{width:auto;order:-1;margin-right:auto}
 footer{display:block;background:var(--navy);color:#bfeaf8;text-align:center;font-size:13px;padding:20px}
 }
@@ -37,13 +37,14 @@ footer{display:block;background:var(--navy);color:#bfeaf8;text-align:center;font
 <h2>10 December</h2><div class="grid" id="d10"></div>
 </main>
 <footer>Capgemini Exceller Edge 2026 · Next is Now</footer>
-<script src="ui.js?v=3"></script>
+<script src="ui.js?v=4"></script>
 <script>
 const SUPABASE_URL='https://wmcusxldhequzopxeixm.supabase.co';
 const SUPABASE_KEY='sb_publishable_AT2THWLu2LvpgieQ7izlxw_T4zVgUDb';
 const TILES=[
 ['d9','bf','breakfast.html','🍳','Morning breakfast','Guest check-in','checked in'],
 ['d9','cab','cab.html','🚕','Cabs: Talwade ↔ Sheraton','Boarding, both directions','to Sheraton'],
+['d9','ase','ase.html','🎓','ASE guest list','Guest check-in','checked in'],
 ['d9','dn','dinner.html','🍽️','Dinner','Guest check-in','checked in'],
 ['d10','bus','bus.html','🚌','Bus pickup','Six 17-seater buses','boarded'],
 ['d10','gate','event.html?view=gate','🚪','Gate','Event check-in','arrived'],
@@ -66,6 +67,7 @@ sessionStorage.eeCode=code;document.getElementById('code').style.display='none';
 const jobs=[
 [['gate','bag','list'],async()=>{let total=await guestCount()+snap.extra.length,m=snap.marks.filter(x=>!x.guest_id.startsWith('cab-')),bags=m.filter(x=>x.bag_at).length;put('gate',m.length,total,(total-m.length)+' expected');put('bag',bags,m.length,(m.length-bags)+' bags pending');put('list',total,null)}],
 [['bf'],async()=>{let g=await rpc('ee_bf_list'),n=g.filter(x=>x.at).length;put('bf',n,g.length,(g.length-n)+' pending')}],
+[['ase'],async()=>{let g=await rpc('ee_ase_list'),n=g.filter(x=>x.at).length;put('ase',n,g.length,(g.length-n)+' pending')}],
 [['dn'],async()=>{let g=await rpc('ee_dn_list'),n=g.filter(x=>x.at).length;put('dn',n,g.length,(g.length-n)+' pending')}],
 [['cab'],async()=>{let c=await rpc('ee_cab_list'),n=l=>c.marks.filter(x=>x.guest_id.endsWith('-'+l)).length;put('cab',n('go'),c.riders.length,'Return: '+n('back')+' / '+c.riders.length)}],
 [['bus'],async()=>{let b=await rpc('ee_bus_list');put('bus',b.marks.length,b.riders.length,[1,2,3,4,5,6].map(i=>'B'+i+': '+b.marks.filter(m=>m.bus===i).length).join(' · '))}]];
