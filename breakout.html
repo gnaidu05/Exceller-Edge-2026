@@ -49,4 +49,4 @@ sessionStorage.eeCode=code;people=j;
 try{await gate(async fn=>{let r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify({p_code:code})});if(!r.ok)throw Error('Server error '+r.status);return r.json()});$('warn').textContent=''}catch(e){$('warn').textContent=present?'Gate status not updating. Retrying…':'Gate status unavailable. Retrying…'}$('lock').style.display='none';$('q').style.display='';list()}catch(e){$('people').textContent='Connection issue: '+e.message}}
 $('lock').onsubmit=e=>{e.preventDefault();code=$('code').value;load()};$('q').oninput=list;
 render();load();setInterval(()=>{if(people!==null&&!document.hidden)load()},10000);
-</script><script src="ui.js?v=5"></script></body></html>
+</script><script src="ui.js?v=6"></script></body></html>
