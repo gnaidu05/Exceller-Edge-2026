@@ -10,17 +10,17 @@ Works on phones and laptops. Updates are shared between all devices through Supa
 
 | Day | Page | Used for |
 |---|---|---|
-| Both | [Home](index.html) | Dashboard with live counts |
-| 9 Dec | [Breakfast](breakfast.html) | Guest check-in |
-| 9 Dec | [ASE guests](ase.html) | Guest check-in |
-| 9 Dec | [Cabs](cab.html) | 11 AM Guest House pickup, to Sheraton and return |
-| 9 Dec | [Dinner at Hinjewadi](dinner.html) | Guest check-in |
-| 10 Dec | [Bus pickup](bus.html) | Boarding across six 17-seater buses |
-| 10 Dec | [Gate](event.html?view=gate) | Event check-in |
-| 10 Dec | [Reception](event.html?view=reception) | Arrival alerts and goodie bag handover |
-| 10 Dec | [Breakout sessions](breakout.html) | Groups A1 to C2, with No Show and checked-in status |
-| 10 Dec | [Dinner bus](dbus.html) | Talwade to Baner boarding |
-| 10 Dec | [Guest list](event.html?view=manage) | Search, add guests, export CSV |
+| Both | [Home](https://gnaidu05.github.io/Exceller-Edge-2026/) | Dashboard with live counts |
+| 9 Dec | [Breakfast](https://gnaidu05.github.io/Exceller-Edge-2026/breakfast.html) | Guest check-in |
+| 9 Dec | [ASE guests](https://gnaidu05.github.io/Exceller-Edge-2026/ase.html) | Guest check-in |
+| 9 Dec | [Cabs](https://gnaidu05.github.io/Exceller-Edge-2026/cab.html) | 11 AM Guest House pickup, to Sheraton and return |
+| 9 Dec | [Dinner at Hinjewadi](https://gnaidu05.github.io/Exceller-Edge-2026/dinner.html) | Guest check-in |
+| 10 Dec | [Bus pickup](https://gnaidu05.github.io/Exceller-Edge-2026/bus.html) | Boarding across six 17-seater buses |
+| 10 Dec | [Gate](https://gnaidu05.github.io/Exceller-Edge-2026/event.html?view=gate) | Event check-in |
+| 10 Dec | [Reception](https://gnaidu05.github.io/Exceller-Edge-2026/event.html?view=reception) | Arrival alerts and goodie bag handover |
+| 10 Dec | [Breakout sessions](https://gnaidu05.github.io/Exceller-Edge-2026/breakout.html) | Groups A1 to C2, with No Show and checked-in status |
+| 10 Dec | [Dinner bus](https://gnaidu05.github.io/Exceller-Edge-2026/dbus.html) | Talwade to Baner boarding |
+| 10 Dec | [Guest list](https://gnaidu05.github.io/Exceller-Edge-2026/event.html?view=manage) | Search, add guests, export CSV |
 
 ## At the desks
 
