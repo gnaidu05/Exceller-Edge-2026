@@ -37,7 +37,7 @@ footer{display:block;background:var(--navy);color:#bfeaf8;text-align:center;font
 <h2>10 December</h2><div class="grid" id="d10"></div>
 </main>
 <footer>Capgemini Exceller Edge 2026 · Next is Now</footer>
-<script src="ui.js?v=7"></script>
+<script src="ui.js?v=6"></script>
 <script>
 const SUPABASE_URL='https://wmcusxldhequzopxeixm.supabase.co';
 const SUPABASE_KEY='sb_publishable_AT2THWLu2LvpgieQ7izlxw_T4zVgUDb';
@@ -51,8 +51,6 @@ const TILES=[
 ['d10','bag','event.html?view=reception','🎁','Reception','Goodie bag handover','handed over'],
 ['d10','brk','breakout.html','🧩','Breakout sessions','Groups A1 to C2','groups'],
 ['d10','dbus','dbus.html','🚌','Dinner bus: Talwade → Baner','Six 17-seater buses','boarded'],
-['d10','desk','photodesk.html','📷','Photo desk','Add event photos, auto tagging','photos'],
-['d10','poc','campus.html','🎓','My Campus (POC)','Arrivals and best photos','best chosen'],
 ['d10','list','event.html?view=manage','📋','Guest list','Search, add guests, export','guests']];
 for(const [day,id,href,icon,t,d] of TILES)document.getElementById(day).insertAdjacentHTML('beforeend','<a class="tile" id="t-'+id+'" href="'+href+'"><span class="icon">'+icon+'</span><span><div class="t">'+t+'</div><div class="d">'+d+'</div></span><span class="n">›</span><div class="bar"><i></i></div><div class="extra"></div></a>');
 let code=sessionStorage.eeCode||'',base=null,timer=null;
@@ -74,7 +72,6 @@ const jobs=[
 [['dn'],async()=>{let g=await rpc('ee_dn_list'),n=g.filter(x=>x.at).length;put('dn',n,g.length,(g.length-n)+' pending')}],
 [['cab'],async()=>{let c=await rpc('ee_cab_list'),n=l=>c.marks.filter(x=>x.guest_id.endsWith('-'+l)).length;let a='';try{a='11 AM: '+n('am')+' / '+(await rpc('ee_cab11_list')).riders.length+' · '}catch(e){}put('cab',n('go'),c.riders.length,a+'Return: '+n('back')+' / '+c.riders.length)}],
 [['bus'],async()=>{let b=await rpc('ee_bus_list');put('bus',b.marks.length,b.riders.length,[1,2,3,4,5,6].map(i=>'B'+i+': '+b.marks.filter(m=>m.bus===i).length).join(' · '))}],
-[['desk','poc'],async()=>{let s=await rpc('ee_shot_index');put('desk',s.pics.length,null,new Set(s.pics.flatMap(p=>p.sure)).size+' guests tagged');put('poc',s.best.length,null,'')}],
 [['dbus'],async()=>{let b=await rpc('ee_dbus_list');put('dbus',b.marks.length,b.riders.length,[1,2,3,4,5,6].map(i=>'B'+i+': '+b.marks.filter(m=>m.bus===i).length).join(' · '))}]];
 await Promise.all(jobs.map(([ids,job])=>job().catch(()=>fail(ids))));
 say('● Live · Updated '+new Date().toLocaleTimeString())}
