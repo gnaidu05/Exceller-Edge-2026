@@ -1,0 +1,18 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&display=swap');
+:root{--navy:#0b3a5e;--blue:#0070ad;--cyan:#12abdb}
+body,input,button{font-family:Ubuntu,system-ui,sans-serif}
+body{background:#f1f7fb}
+header{background:linear-gradient(90deg,rgba(6,40,68,.82),rgba(0,90,140,.35)),url(header-bg.jpg) center/cover,var(--blue);border-bottom:3px solid var(--cyan);z-index:5}
+header::before{content:'Capgemini Exceller Edge · Next is Now';display:block;font-size:11px;color:#bfeaf8;margin-bottom:2px}
+.sub{color:#e4f6fd}
+.primary,.row button:not(.done):not(:disabled){background:var(--blue);color:#fff}
+.tab.active,.legs button.on{background:#dff3fb;border-color:var(--cyan);color:#005a87}
+.head,a[href^="tel:"]{color:var(--blue)}
+.card,.stat{border-color:#d7e8f2}
+.toast{background:var(--navy)}
+input:focus{outline:2px solid var(--cyan)}
+/* home page */
+.banner{display:block;width:100%;max-width:900px;height:auto;margin:auto}
+.home h2{color:var(--blue)}
+.home a{border-left:4px solid var(--cyan);border-color:#d7e8f2 #d7e8f2 #d7e8f2 var(--cyan)}
+.home-wrap{background:var(--navy)}
