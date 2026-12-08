@@ -110,4 +110,4 @@ async function add(){try{await call('addGuest',n.value,p.value,gr.value);n.value
 function exportCsv(){let rows=[['Guest Name','Phone','Group','Checked In','Checked In By','Bag Handed','Bag Handed By'],...data.map(g=>[g.name,g.phone,g.group,g.in,g.by,g.bag,g.bagBy])];let csv=rows.map(r=>r.map(x=>'"'+String(x||'').replace(/"/g,'""')+'"').join(',')).join('\n'),a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='guest-checkin.csv';a.click()}
 if(LOCAL)document.querySelector('.note').textContent='Only check-ins made on this device appear here. Other phones do not sync.';
 view(['reception','manage'].includes(new URLSearchParams(location.search).get('view'))?new URLSearchParams(location.search).get('view'):'gate');refresh();setInterval(refresh,3500);
-</script><script src="ui.js?v=6"></script><script src="photos.js?v=2"></script></body></html>
+</script><script src="ui.js?v=7"></script><script src="photos.js?v=2"></script></body></html>
