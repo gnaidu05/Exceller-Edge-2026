@@ -46,11 +46,14 @@ function toast(t){let e=document.createElement('div');e.className='toast';e.text
 let audio=null,rang=0;
 function unlockSound(){try{if(!audio){let C=window.AudioContext||window.webkitAudioContext;audio=new C();audio.onstatechange=soundButton}if(audio.state!=='running')audio.resume().then(soundButton);soundButton()}catch(e){}}
 function soundButton(){let b=document.getElementById('sound'),on=audio&&audio.state==='running';b.textContent=on?'🔊 Sound is on · Tap to test':'🔇 Tap to turn on sound';b.className=on?'soft':'primary'}
-function ring(){if(Date.now()-rang<1500)return;rang=Date.now();let loud=mode==='reception';try{navigator.vibrate&&navigator.vibrate(loud?[400,100,400,100,400]:[180,80,180])}catch(e){}
+// One chime only, identical for the test and a real check-in. It plays on Reception screens: the Reception tab,
+// or any tab on a device where the sound button was used.
+function chime(){try{navigator.vibrate&&navigator.vibrate([400,100,400,100,400])}catch(e){}
 if(!audio||audio.state!=='running')return;let t=audio.currentTime;
-for(let i=0;i<(loud?8:1);i++){let o=audio.createOscillator(),g=audio.createGain(),at=t+i*.26+(i>3?.25:0);o.type=loud?'square':'sine';o.frequency.value=loud?(i%2?1568:1175):880;g.gain.setValueAtTime(loud?1:.05,at);o.connect(g);g.connect(audio.destination);o.start(at);o.stop(at+.2)}}
+for(let i=0;i<8;i++){let o=audio.createOscillator(),g=audio.createGain(),at=t+i*.26+(i>3?.25:0);o.type='square';o.frequency.value=i%2?1568:1175;g.gain.setValueAtTime(1,at);o.connect(g);g.connect(audio.destination);o.start(at);o.stop(at+.2)}}
+function ring(){if(mode!=='reception'&&!sessionStorage.eeDesk)return;if(Date.now()-rang<1500)return;rang=Date.now();chime()}
 document.addEventListener('pointerdown',unlockSound);document.addEventListener('keydown',unlockSound);
-function testSound(){unlockSound();setTimeout(()=>{rang=0;ring()},150)}
+function testSound(){sessionStorage.eeDesk=1;unlockSound();setTimeout(chime,150)}
 function alertGuest(n,s){let e=document.createElement('div');e.className='toast';e.innerHTML='<b>🔔 Guest checked in</b><br>'+esc(n)+'<div class="small" style="color:#dce5ff">Gate · '+esc(s)+' · Goodie bag pending</div>';document.getElementById('toasts').prepend(e);ring();setTimeout(()=>e.remove(),10000)}
 async function upload(){let f=document.getElementById('file').files[0];if(!f)return alert('Choose a file first');try{let wb;if(f.name.toLowerCase().endsWith('.csv'))wb=XLSX.read(await f.text(),{type:'string'});else wb=XLSX.read(await f.arrayBuffer(),{type:'array'});let rows=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''}).map(r=>{let o={};Object.keys(r).forEach(k=>{let h=k.toLowerCase().trim();if(['guest name','name','guest','full name'].includes(h))o.name=r[k];if(['phone','mobile','phone number','contact'].includes(h))o.phone=r[k];if(['group','company','group / company','organisation','organization','college name','college'].includes(h))o.group=r[k]});return o}).filter(x=>x.name);let res=await call('importGuests',rows);document.getElementById('importmsg').textContent='Added '+res.added+'; skipped '+res.skipped+' blank/duplicates.';await refresh()}catch(e){document.getElementById('importmsg').textContent='Import failed: '+e.message}}
 async function add(){try{await call('addGuest',n.value,p.value,gr.value);n.value=p.value=gr.value='';document.getElementById('addmsg').textContent='Guest added';await refresh()}catch(e){document.getElementById('addmsg').textContent=e.message}}
