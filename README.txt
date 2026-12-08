@@ -7,7 +7,7 @@ Exports CSV; records staff name and timestamps.
 ONE-TIME PUBLISHING (Google account required):
 1. Create a blank spreadsheet at https://sheets.google.com.
 2. Extensions > Apps Script. Replace Code.gs with supplied Code.gs.
-3. Add an HTML file named Index and paste index.html.
+3. Add an HTML file named Index and paste event.html.
 4. Save. Select setupEventSystem in function dropdown and Run; approve permissions.
 5. Deploy > New deployment > Web app. Execute as Me.
 6. Choose access suitable for staff. If selecting Anyone, keep the link private.
@@ -30,5 +30,5 @@ Use one device for both Gate and Reception, and use Guest list > Export CSV to k
 SYNC ACROSS LOCATIONS (Supabase):
 1. Sign in at https://supabase.com (GitHub sign-in works) and create a project.
 2. SQL Editor: paste supabase-setup.sql, change CHANGE-ME to your passcode, Run.
-3. Put the Project URL and publishable (anon) key into SUPABASE_URL / SUPABASE_KEY in index.html.
+3. Put the Project URL and publishable (anon) key into SUPABASE_URL / SUPABASE_KEY in event.html.
 4. Give staff the passcode privately. Without the two values, check-ins stay on one device.
