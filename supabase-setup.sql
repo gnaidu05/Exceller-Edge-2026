@@ -49,3 +49,16 @@ end $$;
 
 revoke execute on function ee_check(text) from public, anon, authenticated;
 grant execute on function ee_snapshot(text), ee_mark(text, text, text, boolean), ee_add(text, text, text, text) to anon;
+
+-- Undo check-in / bag handover
+create or replace function ee_undo(p_code text, p_id text, p_bag boolean) returns void language plpgsql security definer set search_path = public as $$
+begin
+  perform ee_check(p_code);
+  if p_bag then
+    update ee_marks set bag_at = null, bag_by = null where guest_id = p_id;
+  else
+    if exists (select 1 from ee_marks where guest_id = p_id and bag_at is not null) then raise exception 'Undo the bag handover first (Reception tab)'; end if;
+    delete from ee_marks where guest_id = p_id;
+  end if;
+end $$;
+grant execute on function ee_undo(text, text, boolean) to anon;
