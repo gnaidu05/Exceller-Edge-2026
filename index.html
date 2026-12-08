@@ -9,8 +9,8 @@
 let data=[],acts=[],ready=false,seen=new Set(),mode='gate',staff=localStorage.staffName||prompt('Your name for the event log?')||'Staff';localStorage.staffName=staff;
 // Without Google Apps Script (e.g. GitHub Pages): load 'Guest list.xlsx' and keep check-ins in this browser.
 // To sync all devices, paste your Supabase Project URL and publishable (anon) key here. Never the secret key.
-const SUPABASE_URL='';
-const SUPABASE_KEY='';
+const SUPABASE_URL='https://wmcusxldhequzopxeixm.supabase.co';
+const SUPABASE_KEY='sb_publishable_AT2THWLu2LvpgieQ7izlxw_T4zVgUDb';
 const APPS=!!(window.google&&google.script),CLOUD=!APPS&&!!SUPABASE_URL,LOCAL=!APPS&&!CLOUD,KEY='ee2026-checkin';let fileGuests=null,code=null;
 async function rpc(fn,body){if(code===null)code=sessionStorage.eeCode||prompt('Event passcode?')||'';let h={apikey:SUPABASE_KEY,'Content-Type':'application/json'};if(SUPABASE_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SUPABASE_KEY;
 let r=await fetch(SUPABASE_URL.replace(/\/+$/,'')+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify(Object.assign({p_code:code},body))}),t=await r.text(),j=t?JSON.parse(t):null;
