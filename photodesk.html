@@ -6,11 +6,11 @@
 <div class="small" id="status" style="margin-top:6px">Keep this page open on a laptop while photos are being processed.</div></div>
 <div class="card line"><div style="flex:1" id="counts"></div><button class="soft" id="download">⬇ Download choices</button></div>
 <datalist id="names"></datalist><div id="shots"></div><button class="soft hidden" id="more">Show more</button></div></main>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script><script src="models/face-api.js?v=1"></script>
 <script>
 const SUPABASE_URL='https://wmcusxldhequzopxeixm.supabase.co';
 const SUPABASE_KEY='sb_publishable_AT2THWLu2LvpgieQ7izlxw_T4zVgUDb';
-const MODELS='https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model/';
+const MODELS='models';
 const getCode=()=>sessionStorage.eeCode||'';
 </script><script src="pics.js?v=1"></script><script>
 // Confident match: close to one guest and clearly closer than to anyone else. Anything looser is only a suggestion.
@@ -25,7 +25,7 @@ $('lock').onsubmit=e=>{e.preventDefault();sessionStorage.eeCode=$('code').value;
 async function describe(source){return faceapi.detectAllFaces(source,new faceapi.SsdMobilenetv1Options({minConfidence:.4,maxResults:60})).withFaceLandmarks().withFaceDescriptors()}
 let preparing=null;
 function prepare(){if(!preparing)preparing=(async()=>{if(!window.faceapi)throw Error('Face matching did not load. Check the internet and reload.');
-$('status').textContent='Loading face matching…';await faceapi.tf.ready();for(const n of ['ssdMobilenetv1','faceLandmark68Net','faceRecognitionNet'])await faceapi.nets[n].loadFromUri(MODELS);
+$('status').textContent='Loading face matching…';await faceapi.tf.ready();try{for(const n of ['ssdMobilenetv1','faceLandmark68Net','faceRecognitionNet'])await faceapi.nets[n].loadFromUri(MODELS)}catch(e){throw Error('Face matching files could not be downloaded ('+e.message+'). Reload the page or try another network.')}
 let list=await rpc('ee_poc_faces',{}),pic={};list.forEach(p=>p.k.forEach(k=>pic[k]=p.i));let todo=guests.filter(g=>pic[nameKey(g.name)]),saved={};
 try{saved=JSON.parse(localStorage.eeFaces||'{}')}catch(e){}
 let out=[],n=0;for(const g of todo){let b=pic[nameKey(g.name)],tag=g.id+':'+b.length+':'+b.slice(-24);
