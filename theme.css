@@ -47,3 +47,5 @@ input:focus{outline:2px solid var(--cyan)}
 .p-event #glist .pill,.p-event #pending .pill{display:none}
 .p-event #glist .actions,.p-event #pending .actions{margin:0;flex:0 0 110px}
 }
+
+@media(min-width:900px) and (max-width:1149px){.topnav b{font-size:0}.topnav b::after{content:'Exceller Edge';font-size:15px}.topnav>div{padding:0 14px;gap:0}.topnav a{font-size:13px;padding-left:6px;padding-right:6px}}

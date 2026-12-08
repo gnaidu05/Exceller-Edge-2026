@@ -1,0 +1,44 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>10 Dec Breakout Sessions</title><style>
+*{box-sizing:border-box}body{margin:0;color:#182238;font-size:15px;line-height:1.35}header{color:#fff;padding:9px 12px;position:sticky;top:0}h1{font-size:17px;margin:0}.sub{font-size:12px}main{max-width:700px;margin:auto;padding:8px}
+.groups{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:8px}
+.groups button{font:inherit;font-weight:700;border:2px solid transparent;border-radius:11px;padding:11px 0;cursor:pointer;background:var(--c);color:var(--f);opacity:.55}
+.groups button.on{opacity:1;border-color:#0b3a5e;box-shadow:0 3px 10px rgba(11,58,94,.3)}
+.card{background:#fff;border:1px solid #d7e8f2;border-radius:12px;padding:10px;margin-bottom:8px}
+.title{background:var(--c);color:var(--f);border-radius:10px;padding:9px 11px;font-weight:700}.title div{font-size:12px;font-weight:400}
+.session{border-left:4px solid var(--c);padding:6px 0 6px 10px;margin-top:10px}.session small{font-size:11px;font-weight:700;color:#687386;letter-spacing:.6px}.session b{display:block;font-size:16px}.room{font-size:13px;color:#405266}
+details{margin-top:12px;font-size:13px}summary{cursor:pointer;color:#0070ad;font-weight:700}td{padding:4px 8px 4px 0;vertical-align:top;border-bottom:1px solid #edf0f4}td:first-child{white-space:nowrap;color:#687386}
+input,form button{font:inherit;font-size:16px;padding:9px;border-radius:9px;border:1px solid #d4dce8}form{display:flex;gap:8px;margin:8px 0}form input{flex:1;min-width:0}form button{background:#0070ad;color:#fff;border:0;font-weight:700}
+#q{width:100%;margin:6px 0}.row{padding:8px 0;border-top:1px solid #edf0f4}.name{font-weight:700}.meta{font-size:12px;color:#687386}
+@media(min-width:760px){main{max-width:1200px}.cols{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:16px;align-items:start}.groups button{font-size:18px;padding:14px 0}}
+</style><link rel="stylesheet" href="theme.css?v=3"></head><body class="p-page p-break"><header><a href="./" style="float:right;color:#fff;font-weight:700;text-decoration:none;padding:4px 0 4px 12px">⌂ Home</a><h1>10 Dec · Breakout Sessions</h1><div class="sub">11:45 AM – 12:45 PM · Talwade Campus</div></header>
+<main><div class="groups" id="groups"></div><div class="cols">
+<section class="card" id="details"></section>
+<section class="card"><div class="name" id="heading">Attendees</div>
+<form id="lock"><input type="password" id="code" placeholder="Event passcode" autocomplete="off"><button>Show</button></form>
+<input id="q" placeholder="Search name in all groups…" style="display:none"><div id="people" class="meta">Enter the passcode to see attendees.</div></section>
+</div></main>
+<script>
+const SUPABASE_URL='https://wmcusxldhequzopxeixm.supabase.co';
+const SUPABASE_KEY='sb_publishable_AT2THWLu2LvpgieQ7izlxw_T4zVgUDb';
+const S={ai:['AI in Action','Ground Floor, Training Room 1'],ins:['Insurance Auto Auctions','Ground Floor, Training Room 2'],hum:['Humans & AI as a Team','Ground Floor, Training Room 5'],slp:['Decoding Sleep Apnea','Ground Floor, Training Room 6'],bank:['Banking Beyond Boundaries','First Floor, Training Room 6'],sup:['Autonomous Supply Chain – Inventory','First Floor, Training Room 7']};
+const G={A1:['#e5097f','#fff','ai','ins'],A2:['#512d6d','#fff','ins','ai'],B1:['#94c993','#12261a','hum','slp'],B2:['#fddc81','#33290a','slp','hum'],C1:['#f7b290','#3a1d0d','bank','sup'],C2:['#f0b1d0','#3a0f26','sup','bank']};
+const AGENDA=[['8:30 AM onwards','Delegates arrival & registration with morning brews'],['9:30 – 11:15','Welcome address, business sessions & panel discussions'],['11:15 – 11:45','Networking tea'],['11:45 – 12:45','Breakout sessions'],['12:50 – 1:30','Young professional perspectives'],['1:30 – 2:30','Networking lunch'],['2:30 – 4:30','Collective pulse, industry–academia sessions & concluding address'],['4:30 onwards','High tea & departure']];
+let group=G[location.hash.slice(1)]?location.hash.slice(1):'A1',people=null,code=sessionStorage.eeCode||'';
+const $=id=>document.getElementById(id);
+function esc(x){return String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function pick(g){group=g;history.replaceState(null,'','#'+g);$('q').value='';render()}
+function render(){let [c,f,one,two]=G[group];
+$('groups').innerHTML=Object.keys(G).map(k=>'<button class="'+(k===group?'on':'')+'" style="--c:'+G[k][0]+';--f:'+G[k][1]+'" onclick="pick(\''+k+'\')">'+k+'</button>').join('');
+$('details').style.cssText='--c:'+c+';--f:'+f;
+$('details').innerHTML='<div class="title">Group '+group+'<div>Mid-morning breakout · 11:45 AM – 12:45 PM</div></div>'+[one,two].map((k,i)=>'<div class="session"><small>BREAKOUT '+(i+1)+'</small><b>'+esc(S[k][0])+'</b><div class="room">📍 '+S[k][1]+'</div></div>').join('')+'<details><summary>Full day agenda</summary><div class="room">GLC Auditorium, Capgemini Talwade Campus, Pune</div><table>'+AGENDA.map(a=>'<tr><td>'+a[0]+'</td><td>'+esc(a[1])+'</td></tr>').join('')+'</table></details>';
+list()}
+function list(){if(people===null)return;let q=$('q').value.toLowerCase().trim(),show=people.filter(p=>q?(p.name+' '+p.institute).toLowerCase().includes(q):p.grp===group);
+$('heading').textContent=q?'Search results · '+show.length:'Group '+group+' attendees · '+show.length;
+$('people').className='';$('people').innerHTML=show.map(p=>'<div class="row"><div class="name">'+esc(p.name)+'</div><div class="meta">'+esc(p.institute)+(q?' · <b>Group '+esc(p.grp)+'</b>':'')+'</div></div>').join('')||'<div class="meta">'+(people.length?'No attendees found.':'Attendee list not loaded yet.')+'</div>'}
+async function load(){if(!code)return;let h={apikey:SUPABASE_KEY,'Content-Type':'application/json'};if(SUPABASE_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SUPABASE_KEY;
+try{let r=await fetch(SUPABASE_URL+'/rest/v1/rpc/ee_group_list',{method:'POST',headers:h,body:JSON.stringify({p_code:code})}),j=await r.json();
+if(!r.ok){if(j.message==='Wrong event passcode'){code='';sessionStorage.removeItem('eeCode');$('lock').style.display='';$('people').textContent='Wrong passcode. Please try again.';return}if(j.code==='PGRST202'){$('people').textContent='Attendee list not loaded yet.';return}throw Error(j.message||'Server error '+r.status)}
+sessionStorage.eeCode=code;people=j;$('lock').style.display='none';$('q').style.display='';list()}catch(e){$('people').textContent='Connection issue: '+e.message}}
+$('lock').onsubmit=e=>{e.preventDefault();code=$('code').value;load()};$('q').oninput=list;
+render();load();setInterval(()=>{if(people!==null&&!document.hidden)load()},30000);
+</script><script src="ui.js?v=3"></script></body></html>

@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Capgemini Exceller Edge 2026</title>
 <script>var v=new URLSearchParams(location.search).get('view');if(v)location.replace('event.html'+location.search);</script>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js" defer></script>
-<link rel="stylesheet" href="theme.css?v=2">
+<link rel="stylesheet" href="theme.css?v=3">
 <style>
 *{box-sizing:border-box}body{margin:0;color:#182238;font-size:15px;line-height:1.35}
 .hero{background:var(--navy)}.hero img{display:block;width:100%;height:auto;max-width:1152px;margin:auto}
@@ -25,7 +25,7 @@ h2{font-size:15px;margin:26px 0 12px}
 .tile{grid-template-columns:44px 1fr;align-content:start;gap:10px 14px;padding:22px;border-left-width:1px;border-top:4px solid var(--cyan);border-radius:16px;box-shadow:0 6px 20px rgba(11,58,94,.07);transition:transform .15s,box-shadow .15s}
 .tile:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(11,58,94,.15)}
 .icon{font-size:32px}.t{font-size:18px}.d{display:block;font-size:13px}.n{grid-column:1/-1;text-align:left;font-size:40px;margin-top:6px}.n small{font-size:15px}
-#d10{grid-template-columns:repeat(4,1fr)}#d10 .n{font-size:34px}#d10 .n small{font-size:13px}
+#d10{grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}#d10 .n{font-size:34px}#d10 .n small{font-size:13px}
 .lock{background:none;border:0;padding:0;margin:0;justify-content:flex-end}.lock input{flex:0 0 300px}#msg{width:auto;order:-1;margin-right:auto}
 footer{display:block;background:var(--navy);color:#bfeaf8;text-align:center;font-size:13px;padding:20px}
 }
@@ -37,7 +37,7 @@ footer{display:block;background:var(--navy);color:#bfeaf8;text-align:center;font
 <h2>10 December</h2><div class="grid" id="d10"></div>
 </main>
 <footer>Capgemini Exceller Edge 2026 · Next is Now</footer>
-<script src="ui.js?v=2"></script>
+<script src="ui.js?v=3"></script>
 <script>
 const SUPABASE_URL='https://wmcusxldhequzopxeixm.supabase.co';
 const SUPABASE_KEY='sb_publishable_AT2THWLu2LvpgieQ7izlxw_T4zVgUDb';
@@ -48,6 +48,7 @@ const TILES=[
 ['d10','bus','bus.html','🚌','Bus pickup','Six 17-seater buses','boarded'],
 ['d10','gate','event.html?view=gate','🚪','Gate','Event check-in','arrived'],
 ['d10','bag','event.html?view=reception','🎁','Reception','Goodie bag handover','handed over'],
+['d10','brk','breakout.html','🧩','Breakout sessions','Groups A1 to C2','groups'],
 ['d10','list','event.html?view=manage','📋','Guest list','Search, add guests, export','guests']];
 for(const [day,id,href,icon,t,d] of TILES)document.getElementById(day).insertAdjacentHTML('beforeend','<a class="tile" id="t-'+id+'" href="'+href+'"><span class="icon">'+icon+'</span><span><div class="t">'+t+'</div><div class="d">'+d+'</div></span><span class="n">›</span><div class="bar"><i></i></div><div class="extra"></div></a>');
 let code=sessionStorage.eeCode||'',base=null,timer=null;
@@ -72,5 +73,6 @@ await Promise.all(jobs.map(([ids,job])=>job().catch(()=>fail(ids))));
 say('● Live · Updated '+new Date().toLocaleTimeString())}
 function start(){clearInterval(timer);refresh();timer=setInterval(refresh,10000)}
 document.getElementById('lock').onsubmit=e=>{e.preventDefault();let v=document.getElementById('code').value;if(v)code=v;if(code)start()};
+document.querySelector('#t-brk .bar').style.visibility='hidden';
 window.addEventListener('load',()=>{if(code)start()});
 </script></body></html>
