@@ -8,14 +8,14 @@
 .session{border-left:4px solid var(--c);padding:6px 0 6px 10px;margin-top:10px}.session small{font-size:11px;font-weight:700;color:#687386;letter-spacing:.6px}.session b{display:block;font-size:16px}.room{font-size:13px;color:#405266}
 details{margin-top:12px;font-size:13px}summary{cursor:pointer;color:#0070ad;font-weight:700}td{padding:4px 8px 4px 0;vertical-align:top;border-bottom:1px solid #edf0f4}td:first-child{white-space:nowrap;color:#687386}
 input,form button{font:inherit;font-size:16px;padding:9px;border-radius:9px;border:1px solid #d4dce8}form{display:flex;gap:8px;margin:8px 0}form input{flex:1;min-width:0}form button{background:#0070ad;color:#fff;border:0;font-weight:700}
-#q{width:100%;margin:6px 0}.row{padding:8px 0;border-top:1px solid #edf0f4}.name{font-weight:700}.meta{font-size:12px;color:#687386}
+#q{width:100%;margin:6px 0}.row{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid #edf0f4}.row>div:first-child{flex:1;min-width:0}.tag{font-size:12px;font-weight:700;border-radius:8px;padding:4px 8px;white-space:nowrap}.in{background:#e2f5eb;color:#08764d}.noshow{background:#fde8e8;color:#b42318}.name{font-weight:700}.meta{font-size:12px;color:#687386}
 @media(min-width:760px){main{max-width:1200px}.cols{display:grid;grid-template-columns:minmax(300px,2fr) 3fr;gap:16px;align-items:start}.groups button{font-size:18px;padding:14px 0}}
-</style><link rel="stylesheet" href="theme.css?v=4"></head><body class="p-page p-break"><header><a href="./" style="float:right;color:#fff;font-weight:700;text-decoration:none;padding:4px 0 4px 12px">⌂ Home</a><h1>10 Dec · Breakout Sessions</h1><div class="sub">11:45 AM – 12:45 PM · Talwade Campus</div></header>
+</style><link rel="stylesheet" href="theme.css?v=4"><script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script></head><body class="p-page p-break"><header><a href="./" style="float:right;color:#fff;font-weight:700;text-decoration:none;padding:4px 0 4px 12px">⌂ Home</a><h1>10 Dec · Breakout Sessions</h1><div class="sub">11:45 AM – 12:45 PM · Talwade Campus</div></header>
 <main><div class="groups" id="groups"></div><div class="cols">
 <section class="card" id="details"></section>
 <section class="card"><div class="name" id="heading">Attendees</div>
 <form id="lock"><input type="password" id="code" placeholder="Event passcode" autocomplete="off"><button>Show</button></form>
-<input id="q" placeholder="Search name in all groups…" style="display:none"><div id="people" class="meta">Enter the passcode to see attendees.</div></section>
+<input id="q" placeholder="Search name in all groups…" style="display:none"><div id="warn" class="meta"></div><div id="people" class="meta">Enter the passcode to see attendees.</div></section>
 </div></main>
 <script>
 const SUPABASE_URL='https://wmcusxldhequzopxeixm.supabase.co';
@@ -25,6 +25,12 @@ const G={A1:['#e5097f','#fff','ai','ins'],A2:['#512d6d','#fff','ins','ai'],B1:['
 const AGENDA=[['8:30 AM onwards','Delegates arrival & registration with morning brews'],['9:30 – 11:15','Welcome address, business sessions & panel discussions'],['11:15 – 11:45','Networking tea'],['11:45 – 12:45','Breakout sessions'],['12:50 – 1:30','Young professional perspectives'],['1:30 – 2:30','Networking lunch'],['2:30 – 4:30','Collective pulse, industry–academia sessions & concluding address'],['4:30 onwards','High tea & departure']];
 let group=G[location.hash.slice(1)]?location.hash.slice(1):'A1',people=null,code=sessionStorage.eeCode||'';
 const $=id=>document.getElementById(id);
+// Gate status: match each attendee to the guest list by name (titles and punctuation ignored).
+const ALIAS={alaknandaghosh:'alakanandaghosh',senthamaraik:'senthamaraikannank'};
+function key(n){let k=String(n||'').toLowerCase().replace(/\(dr\.?\)|\b(dr|prof|air cmde)\b\.?/g,'').replace(/[^a-z]/g,'');return ALIAS[k]||k}
+let fileGuests=null,present=null;
+async function gate(rpc){if(!fileGuests){let r=await fetch('Guest%20list.xlsx');if(!r.ok)throw Error('Could not load guest list');let wb=XLSX.read(await r.arrayBuffer(),{type:'array'});fileGuests=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''}).map(x=>({id:'r'+x['Sr.No'],name:x['Full Name']}))}
+let snap=await rpc('ee_snapshot'),ids=new Set(snap.marks.map(m=>m.guest_id));present=new Set(fileGuests.concat(snap.extra).filter(g=>ids.has(g.id)).map(g=>key(g.name)))}
 function esc(x){return String(x||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function pick(g){group=g;history.replaceState(null,'','#'+g);$('q').value='';render()}
 function render(){let [c,f,one,two]=G[group];
@@ -33,12 +39,14 @@ $('details').style.cssText='--c:'+c+';--f:'+f;
 $('details').innerHTML='<div class="title">Group '+group+'<div>Mid-morning breakout · 11:45 AM – 12:45 PM</div></div>'+[one,two].map((k,i)=>'<div class="session"><small>BREAKOUT '+(i+1)+'</small><b>'+esc(S[k][0])+'</b><div class="room">📍 '+S[k][1]+'</div></div>').join('')+'<details><summary>Full day agenda</summary><div class="room">GLC Auditorium, Capgemini Talwade Campus, Pune</div><table>'+AGENDA.map(a=>'<tr><td>'+a[0]+'</td><td>'+esc(a[1])+'</td></tr>').join('')+'</table></details>';
 list()}
 function list(){if(people===null)return;let q=$('q').value.toLowerCase().trim(),show=people.filter(p=>q?(p.name+' '+p.institute).toLowerCase().includes(q):p.grp===group);
-$('heading').textContent=q?'Search results · '+show.length:'Group '+group+' attendees · '+show.length;
-$('people').className='';$('people').innerHTML=show.map(p=>'<div class="row"><div class="name">'+esc(p.name)+'</div><div class="meta">'+esc(p.institute)+(q?' · <b>Group '+esc(p.grp)+'</b>':'')+'</div></div>').join('')||'<div class="meta">'+(people.length?'No attendees found.':'Attendee list not loaded yet.')+'</div>'}
+let away=present?show.filter(p=>!present.has(key(p.name))).length:0;
+$('heading').textContent=(q?'Search results · '+show.length:'Group '+group+' attendees · '+show.length)+(present&&show.length?' · No Show '+away:'');
+$('people').className='';$('people').innerHTML=show.map(p=>'<div class="row"><div class="name">'+esc(p.name)+'</div><div class="meta">'+esc(p.institute)+(q?' · <b>Group '+esc(p.grp)+'</b>':'')+'</div></div>'+(present?present.has(key(p.name))?'<span class="tag in">✓ Checked in</span>':'<span class="tag noshow">No Show</span>':'')+'</div>').join('')||'<div class="meta">'+(people.length?'No attendees found.':'Attendee list not loaded yet.')+'</div>'}
 async function load(){if(!code)return;let h={apikey:SUPABASE_KEY,'Content-Type':'application/json'};if(SUPABASE_KEY.startsWith('eyJ'))h.Authorization='Bearer '+SUPABASE_KEY;
 try{let r=await fetch(SUPABASE_URL+'/rest/v1/rpc/ee_group_list',{method:'POST',headers:h,body:JSON.stringify({p_code:code})}),j=await r.json();
 if(!r.ok){if(j.message==='Wrong event passcode'){code='';sessionStorage.removeItem('eeCode');$('lock').style.display='';$('people').textContent='Wrong passcode. Please try again.';return}if(j.code==='PGRST202'){$('people').textContent='Attendee list not loaded yet.';return}throw Error(j.message||'Server error '+r.status)}
-sessionStorage.eeCode=code;people=j;$('lock').style.display='none';$('q').style.display='';list()}catch(e){$('people').textContent='Connection issue: '+e.message}}
+sessionStorage.eeCode=code;people=j;
+try{await gate(async fn=>{let r=await fetch(SUPABASE_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:h,body:JSON.stringify({p_code:code})});if(!r.ok)throw Error('Server error '+r.status);return r.json()});$('warn').textContent=''}catch(e){$('warn').textContent=present?'Gate status not updating. Retrying…':'Gate status unavailable. Retrying…'}$('lock').style.display='none';$('q').style.display='';list()}catch(e){$('people').textContent='Connection issue: '+e.message}}
 $('lock').onsubmit=e=>{e.preventDefault();code=$('code').value;load()};$('q').oninput=list;
-render();load();setInterval(()=>{if(people!==null&&!document.hidden)load()},30000);
+render();load();setInterval(()=>{if(people!==null&&!document.hidden)load()},10000);
 </script><script src="ui.js?v=5"></script></body></html>
