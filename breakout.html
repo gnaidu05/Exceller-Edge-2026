@@ -41,4 +41,4 @@ if(!r.ok){if(j.message==='Wrong event passcode'){code='';sessionStorage.removeIt
 sessionStorage.eeCode=code;people=j;$('lock').style.display='none';$('q').style.display='';list()}catch(e){$('people').textContent='Connection issue: '+e.message}}
 $('lock').onsubmit=e=>{e.preventDefault();code=$('code').value;load()};$('q').oninput=list;
 render();load();setInterval(()=>{if(people!==null&&!document.hidden)load()},30000);
-</script><script src="ui.js?v=4"></script></body></html>
+</script><script src="ui.js?v=5"></script></body></html>
