@@ -16,7 +16,7 @@ Works on phones and laptops. Updates are shared between all devices through Supa
 | 9 Dec | [Cabs](https://gnaidu05.github.io/Exceller-Edge-2026/cab.html) | 11 AM Guest House pickup, to Sheraton and return |
 | 9 Dec | [Dinner at Hinjewadi](https://gnaidu05.github.io/Exceller-Edge-2026/dinner.html) | Guest check-in |
 | 10 Dec | [Bus pickup](https://gnaidu05.github.io/Exceller-Edge-2026/bus.html) | Boarding across six 17-seater buses |
-| Before | `pass.html?g=r<Sr.No>` | Personal QR entry pass, linked in each guest's email |
+| Before | `pass.html?g=r<Sr.No>` | Personal QR entry pass (sent to guests as an image) |
 | 10 Dec | [Gate](https://gnaidu05.github.io/Exceller-Edge-2026/event.html?view=gate) | Event check-in by QR scan or name search |
 | 10 Dec | [Reception](https://gnaidu05.github.io/Exceller-Edge-2026/event.html?view=reception) | Arrival alerts and goodie bag handover |
 | 10 Dec | [Breakout sessions](https://gnaidu05.github.io/Exceller-Edge-2026/breakout.html) | Groups A1 to C2, with No Show and checked-in status |
