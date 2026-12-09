@@ -1,0 +1,15 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Your entry pass · Exceller Edge 2026</title><style>
+*{box-sizing:border-box}body{margin:0;background:#0b3a5e;color:#182238;font:16px system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center;padding:14px}
+.pass{width:100%;max-width:360px;background:#fff;border-radius:20px;overflow:hidden;text-align:center}img{display:block;width:100%;height:auto}.body{padding:16px}h1{font-size:22px;margin:0 0 4px}.college{color:#5a6678;margin:0 0 12px}
+#qr svg{display:block;width:100%;max-width:260px;height:auto;margin:auto}.note{font-size:14px;color:#0b5a86;font-weight:700;margin:12px 0 0}
+</style></head><body><div class="pass"><img src="banner.jpg" alt="Capgemini Exceller Edge 2026"><div class="body"><h1 id="name">Loading your pass…</h1><p class="college" id="college"></p><div id="qr"></div><p class="note" id="note"></p></div></div>
+<script src="lib/xlsx.full.min.js"></script><script src="lib/qrcode.js"></script><script>
+(async()=>{const $=id=>document.getElementById(id),id=new URLSearchParams(location.search).get('g')||'';
+try{let r=await fetch('Guest%20list.xlsx',{cache:'no-store'});if(!r.ok)throw 0;let wb=XLSX.read(await r.arrayBuffer(),{type:'array'});
+let g=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{defval:''}).find(x=>x['Full Name']&&'r'+x['Sr.No']===id);
+if(!g){$('name').textContent='Pass not found';$('note').textContent='Please give your name at the gate.';return}
+$('name').textContent=String(g['Full Name']).trim();$('college').textContent=String(g['College Name']).trim();
+let q=qrcode(0,'M');q.addData('EE26:'+id);q.make();$('qr').innerHTML=q.createSvgTag({cellSize:8,margin:32,scalable:true});
+$('note').textContent='Show this code at the gate on 10 December. A screenshot works too.'}
+catch(e){$('name').textContent='Could not load your pass';$('note').textContent='Check your internet and reload, or give your name at the gate.'}})();
+</script></body></html>

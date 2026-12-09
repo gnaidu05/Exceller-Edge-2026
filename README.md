@@ -16,7 +16,8 @@ Works on phones and laptops. Updates are shared between all devices through Supa
 | 9 Dec | [Cabs](https://gnaidu05.github.io/Exceller-Edge-2026/cab.html) | 11 AM Guest House pickup, to Sheraton and return |
 | 9 Dec | [Dinner at Hinjewadi](https://gnaidu05.github.io/Exceller-Edge-2026/dinner.html) | Guest check-in |
 | 10 Dec | [Bus pickup](https://gnaidu05.github.io/Exceller-Edge-2026/bus.html) | Boarding across six 17-seater buses |
-| 10 Dec | [Gate](https://gnaidu05.github.io/Exceller-Edge-2026/event.html?view=gate) | Event check-in |
+| Before | `pass.html?g=r<Sr.No>` | Personal QR entry pass, linked in each guest's email |
+| 10 Dec | [Gate](https://gnaidu05.github.io/Exceller-Edge-2026/event.html?view=gate) | Event check-in by QR scan or name search |
 | 10 Dec | [Reception](https://gnaidu05.github.io/Exceller-Edge-2026/event.html?view=reception) | Arrival alerts and goodie bag handover |
 | 10 Dec | [Breakout sessions](https://gnaidu05.github.io/Exceller-Edge-2026/breakout.html) | Groups A1 to C2, with No Show and checked-in status |
 | 10 Dec | [Dinner bus](https://gnaidu05.github.io/Exceller-Edge-2026/dbus.html) | Talwade to Baner boarding |
@@ -24,6 +25,7 @@ Works on phones and laptops. Updates are shared between all devices through Supa
 
 ## At the desks
 
+- **QR check-in:** at Gate, tap **Scan QR pass** and allow camera access. Check that the face matches, then tap **Scan next**. Guests without a pass are checked in by name.
 - **Arrival alert:** when Gate checks a guest in, Reception shows a large photo for 5 seconds with a soft chime. Tap **Turn on sound** once on the Reception device.
 - **Hold to talk:** Gate and Reception can send each other short voice messages (up to 20 seconds). Allow microphone access when asked.
 - Keep the Reception page open, the screen awake and the volume on. Phones may pause pages in the background, and there are no notifications when the page is closed.
@@ -65,6 +67,8 @@ This repository and site are public.
 | `*.html` | The pages |
 | `theme.css`, `ui.js` | Shared look and laptop navigation |
 | `photos.js` | Guest photos beside names |
+| `scan.js` | QR scanner at Gate |
+| `lib/` | Bundled QR and spreadsheet libraries |
 | `banner.jpg`, `header-bg.jpg` | Artwork |
 | `supabase-setup.sql` | Base database setup |
 | `Code.gs`, `appsscript.json` | Earlier Google Apps Script version, not used by the live site |
